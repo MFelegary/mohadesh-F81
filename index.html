@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>گل‌دونه | فروشگاه مدرن گیاهان آپارتمانی</title>
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: linear-gradient(145deg, #f5f7f2 0%, #e6f0e8 100%);
+            color: #1e3a2f;
+            direction: rtl;
+            line-height: 1.6;
+        }
+
+        /* هدر پیشرفته با آیکون */
+        header {
+            background: rgba(255, 255, 245, 0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0.8rem 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #2b7a4b, #cb8b42);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+        nav a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #2b5a42;
+            transition: 0.2s;
+        }
+        nav a:hover {
+            color: #cb8b42;
+        }
+
+        .header-icons a {
+            color: #2b5a42;
+            margin-right: 1rem;
+            font-size: 1.3rem;
+            text-decoration: none;
+        }
+        .header-icons span {
+            background: #cb8b42;
+            color: white;
+            border-radius: 50%;
+            padding: 0 6px;
+            font-size: 0.7rem;
+            position: relative;
+            top: -8px;
+            right: -8px;
+        }
+
+        /* بخش جستجو و فیلتر */
+        .search-filter {
+            max-width: 1200px;
+            margin: 2rem auto 0;
+            padding: 0 6%;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .search-box {
+            flex: 2;
+            display: flex;
+            gap: 8px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 60px;
+            border: 1px solid #ddd;
+            font-family: inherit;
+            background: white;
+        }
+        .filter-group select {
+            padding: 10px 16px;
+            border-radius: 60px;
+            border: 1px solid #ddd;
+            background: white;
+            font-family: inherit;
+        }
+
+        /* محصولات گرید مدرن */
+        .container {
+            max-width: 1300px;
+            margin: 2rem auto 3rem;
+            padding: 0 6%;
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            transition: 0.25s ease;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.03);
+            border: 1px solid #e9ecd9;
+            text-align: center;
+            padding-bottom: 1.2rem;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(60, 80, 40, 0.15);
+            border-color: #cb8b42;
+        }
+        .product-img {
+            background: #f1f8f0;
+            height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: #2b7a4b;
+        }
+        .product-info {
+            padding: 1rem;
+        }
+        .product-name {
+            font-weight: 800;
+            font-size: 1.2rem;
+        }
+        .product-category {
+            font-size: 0.7rem;
+            color: #9b8e6e;
+            margin: 5px 0;
+        }
+        .product-price {
+            font-weight: 700;
+            color: #cb8b42;
+            margin: 8px 0;
+        }
+        .btn-add {
+            background: none;
+            border: 1.5px solid #cb8b42;
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            color: #cb8b42;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .btn-add:hover {
+            background: #cb8b42;
+            color: white;
+        }
+
+        /* سبد خرید سایدبار */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -380px;
+            width: 360px;
+            height: 100%;
+            background: white;
+            box-shadow: -4px 0 25px rgba(0,0,0,0.1);
+            z-index: 200;
+            padding: 1.5rem;
+            transition: 0.3s;
+            overflow-y: auto;
+        }
+        .cart-sidebar.open {
+            left: 0;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 0.8rem;
+        }
+        .cart-items {
+            margin: 1rem 0;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 0.5rem;
+        }
+        .cart-total {
+            font-weight: bold;
+            border-top: 2px solid #ccc;
+            padding-top: 0.8rem;
+            margin-top: 1rem;
+        }
+        .close-cart {
+            cursor: pointer;
+            background: #eee;
+            padding: 4px 12px;
+            border-radius: 40px;
+        }
+
+        /* نظرات کاربران */
+        .reviews {
+            background: #fefaf2;
+            margin: 3rem auto;
+            padding: 2rem 6%;
+            border-radius: 2rem;
+        }
+        .review-form {
+            display: flex;
+            gap: 12px;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .review-form input, .review-form textarea {
+            padding: 10px;
+            border-radius: 28px;
+            border: 1px solid #ddd;
+            font-family: inherit;
+            flex: 1;
+        }
+        .review-list {
+            margin-top: 1.5rem;
+        }
+        .review-item {
+            background: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 0.7rem;
+        }
+
+        footer {
+            background: #1e3a2f;
+            color: #d9e0cb;
+            padding: 2rem 6%;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        @media (max-width: 700px) {
+            .search-filter { flex-direction: column; }
+            .cart-sidebar { width: 100%; left: -100%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">🌸 گل‌دونه | طبیعت مدرن</div>
+    <nav>
+        <ul>
+            <li><a href="#" data-page="home">خانه</a></li>
+            <li><a href="#" data-page="shop">فروشگاه</a></li>
+            <li><a href="#" data-page="reviewsSection">نظرات</a></li>
+        </ul>
+    </nav>
+    <div class="header-icons">
+        <a href="#" id="cartIcon"><i class="fas fa-shopping-cart"></i><span id="cartCount">0</span></a>
+        <a href="#"><i class="fas fa-user-circle"></i></a>
+    </div>
+</header>
+
+<!-- بخش جستجو و فیلتر -->
+<div class="search-filter">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="جستجوی گیاه...">
+        <button id="searchBtn" class="btn-add">🔍</button>
+    </div>
+    <div class="filter-group">
+        <select id="categoryFilter">
+            <option value="all">همه دسته‌ها</option>
+            <option value="برگ‌پهن">برگ‌پهن</option>
+            <option value="ساکولنت">ساکولنت و کاکتوس</option>
+            <option value="گلدان">گلدان و لوازم</option>
+        </select>
+        <select id="priceFilter">
+            <option value="all">همه قیمت‌ها</option>
+            <option value="low">کمتر از ۱۵۰ هزار</option>
+            <option value="mid">۱۵۰ تا ۲۵۰ هزار</option>
+            <option value="high">بیشتر از ۲۵۰ هزار</option>
+        </select>
+    </div>
+</div>
+
+<!-- محتوای اصلی محصولات -->
+<div class="container" id="shopContainer">
+    <h2 style="border-right: 4px solid #cb8b42; padding-right: 1rem;">🌱 گیاهان تازه و خاص</h2>
+    <div class="products-grid" id="productsGrid"></div>
+</div>
+
+<!-- بخش نظرات کاربران -->
+<div class="reviews" id="reviewsSection">
+    <h3><i class="fas fa-star"></i> نظرات دوستداران گیاه</h3>
+    <div class="review-form">
+        <input type="text" id="reviewName" placeholder="نام شما">
+        <textarea id="reviewText" rows="2" placeholder="نظرتان را بنویسید..."></textarea>
+        <button id="submitReview" class="btn-add">ثبت نظر</button>
+    </div>
+    <div class="review-list" id="reviewList"></div>
+</div>
+
+<!-- سایدبار سبد خرید -->
+<div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+        <span>🛒 سبد خرید شما</span>
+        <span class="close-cart" id="closeCartBtn">✖</span>
+    </div>
+    <div id="cartItemsList" class="cart-items"></div>
+    <div class="cart-total" id="cartTotal">جمع: ۰ تومان</div>
+    <button id="checkoutBtn" style="width:100%; margin-top:1rem;" class="btn-add">تکمیل خرید</button>
+</div>
+
+<footer>
+    <p>گل‌دونه – ارسال رایگان به تهران | پشتیبانی ۷ روز هفته</p>
+    <p><i class="fas fa-leaf"></i> فروشگاه مرجع گیاهان آپارتمانی</p>
+</footer>
+
+<script>
+    // لیست محصولات (داینامیک)
+    const products = [
+        { id: 1, name: "سانسوریا", category: "برگ‌پهن", price: 180000, img: "🌿", desc: "تصفیه کننده هوا" },
+        { id: 2, name: "پتوس طلایی", category: "برگ‌پهن", price: 110000, img: "🍃", desc: "رشد سریع" },
+        { id: 3, name: "کاکتوس مینیاتوری", category: "ساکولنت", price: 150000, img: "🌵", desc: "ست ۳ عددی" },
+        { id: 4, name: "بنفشه آفریقایی", category: "برگ‌پهن", price: 130000, img: "🌸", desc: "گل‌دار" },
+        { id: 5, name: "گلدان سفالی طرح دار", category: "گلدان", price: 90000, img: "🪴", desc: "زهکشی عالی" },
+        { id: 6, name: "کود مایع ارگانیک", category: "گلدان", price: 75000, img: "🧴", desc: "مخصوص رشد" },
+        { id: 7, name: "آگلونما نقره‌ای", category: "برگ‌پهن", price: 210000, img: "🍀", desc: "برگ‌های ابلق" },
+        { id: 8, name: "یوکا", category: "برگ‌پهن", price: 320000, img: "🌴", desc: "ظاهری خاص" }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let reviews = JSON.parse(localStorage.getItem("reviews")) || [];
+
+    function renderProducts(filterCategory = "all", filterPrice = "all", searchText = "") {
+        let filtered = [...products];
+        if (filterCategory !== "all") filtered = filtered.filter(p => p.category === filterCategory);
+        if (searchText.trim()) filtered = filtered.filter(p => p.name.includes(searchText));
+        if (filterPrice === "low") filtered = filtered.filter(p => p.price < 150000);
+        else if (filterPrice === "mid") filtered = filtered.filter(p => p.price >= 150000 && p.price <= 250000);
+        else if (filterPrice === "high") filtered = filtered.filter(p => p.price > 250000);
+
+        const grid = document.getElementById("productsGrid");
+        grid.innerHTML = filtered.map(p => `
+            <div class="product-card">
+                <div class="product-img">${p.img}</div>
+                <div class="product-info">
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-category">${p.category}</div>
+                    <div class="product-price">${p.price.toLocaleString()} تومان</div>
+                    <button class="btn-add" onclick="addToCart(${p.id})">➕ افزودن به سبد</button>
+                </div>
+            </div>
+        `).join("");
+    }
+
+    function addToCart(productId) {
+        const product = products.find(p => p.id === productId);
+        const existing = cart.find(item => item.id === productId);
+        if (existing) existing.quantity++;
+        else cart.push({ ...product, quantity: 1 });
+        updateCartUI();
+        saveCart();
+    }
+
+    function updateCartUI() {
+        const cartContainer = document.getElementById("cartItemsList");
+        let total = 0;
+        cartContainer.innerHTML = cart.map(item => {
+            total += item.price * item.quantity;
+            return `<div class="cart-item">
+                        <span>${item.name} (${item.quantity})</span>
+                        <span>${(item.price * item.quantity).toLocaleString()} تومان</span>
+                        <button class="btn-add" style="padding:2px 10px;" onclick="removeFromCart(${item.id})">حذف</button>
+                    </div>`;
+        }).join("");
+        document.getElementById("cartTotal").innerHTML = `جمع: ${total.toLocaleString()} تومان`;
+        document.getElementById("cartCount").innerText = cart.reduce((sum, i) => sum + i.quantity, 0);
+    }
+
+    function removeFromCart(id) {
+        cart = cart.filter(item => item.id !== id);
+        updateCartUI();
+        saveCart();
+    }
+
+    function saveCart() {
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartUI();
+    }
+
+    function renderReviews() {
+        const reviewDiv = document.getElementById("reviewList");
+        reviewDiv.innerHTML = reviews.map(r => `<div class="review-item"><strong>${r.name}</strong>: ${r.text}</div>`).join("");
+    }
+
+    document.getElementById("submitReview").addEventListener("click", () => {
+        const name = document.getElementById("reviewName").value.trim();
+        const text = document.getElementById("reviewText").value.trim();
+        if (name && text) {
+            reviews.unshift({ name, text, date: new Date().toLocaleDateString() });
+            localStorage.setItem("reviews", JSON.stringify(reviews));
+            renderReviews();
+            document.getElementById("reviewName").value = "";
+            document.getElementById("reviewText").value = "";
+        } else alert("نام و نظر را وارد کنید");
+    });
+
+    // فیلترها و جستجو
+    document.getElementById("searchBtn").addEventListener("click", () => {
+        const search = document.getElementById("searchInput").value;
+        const cat = document.getElementById("categoryFilter").value;
+        const price = document.getElementById("priceFilter").value;
+        renderProducts(cat, price, search);
+    });
+    document.getElementById("categoryFilter").addEventListener("change", () => {
+        const search = document.getElementById("searchInput").value;
+        const cat = document.getElementById("categoryFilter").value;
+        const price = document.getElementById("priceFilter").value;
+        renderProducts(cat, price, search);
+    });
+    document.getElementById("priceFilter").addEventListener("change", () => {
+        const search = document.getElementById("searchInput").value;
+        const cat = document.getElementById("categoryFilter").value;
+        const price = document.getElementById("priceFilter").value;
+        renderProducts(cat, price, search);
+    });
+
+    // سایدبار سبد خرید
+    document.getElementById("cartIcon").addEventListener("click", (e) => {
+        e.preventDefault();
+        document.getElementById("cartSidebar").classList.add("open");
+    });
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+        document.getElementById("cartSidebar").classList.remove("open");
+    });
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+        if(cart.length === 0) alert("سبد خرید خالی است");
+        else {
+            alert("سفارش شما با موفقیت ثبت شد (نسخه آزمایشی)");
+            cart = [];
+            saveCart();
+            document.getElementById("cartSidebar").classList.remove("open");
+        }
+    });
+
+    // رندر اولیه
+    renderProducts();
+    updateCartUI();
+    renderReviews();
+</script>
+</body>
+</html>
